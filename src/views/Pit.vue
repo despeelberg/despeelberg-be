@@ -1,6 +1,6 @@
 <template>
   <div class="pit">
-    <page>
+    <page kicker="Wie zijn wij?" icon="star">
       <template v-slot:header>De PIT</template>
 
       <block blockTitle="Professioneel, Innovatief en Tof!" :class="'no-flex'">

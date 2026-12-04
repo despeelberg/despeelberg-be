@@ -1,64 +1,41 @@
 <template>
-  <div id="slideshow">
-    <div class="background">
-      <div id="info-wrap">
-        <div id="info">
-          <div class="vakantieInfo">
-            <h1>Zomervakantie 2025</h1>
-            <h2>1 - 17 juli</h2>
-            <h2>18 - 29 augustus</h2>
-          </div>
+  <section id="hero" class="on-blue">
+    <div class="wrap hero-grid">
+      <div class="hero-text">
+        <span class="kicker">
+          <img src="@/assets/brand/icons/sun-yellow.svg" alt="" />
+          Zomer 2027
+        </span>
 
-          <!-- <a href="https://inschrijven.despeelberg.be" class="button">Inschrijven</a> -->
+        <h1 class="display hero-title">
+          Zomervakantie <span class="scribble-under">2027</span>
+        </h1>
+
+        <p class="lead">
+          Kinderen van 3 tot 15 jaar spelen bij ons tot ze alles rond zich vergeten.
+          Op Tomberg 21A in Beveren-Leie.
+        </p>
+
+        <div class="dates">
+          <span class="pill">1 – 16 juli</span>
+          <span class="pill">16 – 31 augustus</span>
         </div>
+
+        <div class="actions">
+          <a href="https://speelpleinwerking.waregem.be" target="_blank" rel="noopener" class="btn btn-yellow">
+            Schrijf je kind in
+          </a>
+          <router-link to="/ouders" class="btn btn-ghost">Info voor ouders</router-link>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <figure class="polaroid">
+          <img src="@/assets/photo-kring.jpg" alt="Een grote groep kinderen zit in een kring op het gras" />        </figure>
+        <div class="sticker hero-sticker">Hele dag €5</div>
       </div>
     </div>
-
-    <!-- <div class="columns">
-      <div class="column">
-        <div class="column-row">
-             <div class="logo">
-                    <img src="@/assets/logo_circle.png" alt="Speelplein De Speelberg vzw" class="logo-img">
-                    <h2 class="logo-name">Speelplein de Speelberg vzw</h2>
-                </div>
-        </div>
-        <div class="column-row">
-          <div class="welcome">
-            <h3 div="welcome">Paasvakantie 2021</h3>
-            <h4>12 - 16 april</h4>
-          </div>
-        </div>
-      </div>
-      <div class="column">
-        <div class="socials">
-          <a
-            href="https://www.facebook.com/despeelbergvzw/"
-            target="_blank"
-            class="socials-link"
-          >
-            <fa :icon="['fab', 'facebook-f']"></fa>
-          </a>
-          <a
-            href="https://www.instagram.com/speelpleindespeelberg/"
-            target="_blank"
-            class="socials-link"
-          >
-            <fa :icon="['fab', 'instagram']"></fa>
-          </a>
-          <a
-            href="https://www.messenger.com/t/despeelbergvzw"
-            target="_blank"
-            class="socials-link"
-          >
-            <fa :icon="['fab', 'facebook-messenger']"></fa>
-          </a>
-          <a href="mailto:info@despeelberg.be" class="socials-link">
-            <fa :icon="['fas', 'envelope']"></fa>
-          </a>
-        </div>
-      </div>
-    </div> -->
-  </div>
+  </section>
 </template>
 
 <script>
@@ -68,109 +45,80 @@ export default {
 </script>
 
 <style scoped>
-#slideshow {
-  width: 100%;
-  height: 80vh;
-  transition: 0.5s ease-in;
-  position: fixed;
-  z-index: -1;
-  top: 0;
-  background: url("../assets/banner_2021.jpg") center center no-repeat;
-  background-size: cover;
-  /* padding-bottom: 56.25%; */
+#hero {
+  padding: clamp(40px, 7vw, 96px) 0 clamp(56px, 8vw, 112px);
+  overflow: hidden;
 }
 
-.background {
-  height: 100%;
-  width: 100%;
-  position: absolute;
-  top: 0;
-  left: 0;
-  display: flex;
-  justify-content: flex-start;
-  align-items: flex-end;
-}
-#info-wrap {
-  background: linear-gradient(to top, rgba(0, 0, 0, 0.6), transparent);
-  width: 100%;
-  height: 60%;
-  display: flex;
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
   align-items: center;
+  gap: clamp(32px, 6vw, 80px);
 }
 
-#info {
-  width: 80%;
-  margin: auto;
-  color: #ffffff;
-  font-family: "Roboto", Arial, Helvetica, sans-serif;
+.hero-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
 }
 
-h1,
-h2,
-h3 {
-  margin: 10px 0;
+.hero-title {
+  color: var(--speelberg-yellow);
+  font-size: clamp(32px, 8.6vw, 64px);
+  line-height: 1;
+  margin-bottom: 10px;
 }
 
-h1 {
-  font-size: 3.5em;
+.lead {
+  max-width: 34ch;
+  font-style: italic;
+  font-size: clamp(19px, 2vw, 24px);
+  line-height: 1.4;
+  color: var(--paper);
 }
 
-h2 {
-  font-size: 2.5em;
+.dates {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
 }
 
-h3 {
-  font-size: 1.5em;
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 8px;
 }
 
-.button {
-  padding: 15px;
-  background: #1a6ac1;
-  margin: 25px 0;
-  display: block;
-  width: 470px;
-  text-align: center;
-  border-radius: 5px;
+.hero-visual {
+  position: relative;
+  padding: 24px 24px 0 0;
 }
 
-.vakantieInfo {
-  float: left;
-  margin-top: 50px;
+.hero-sticker {
+  position: absolute;
+  top: -12px;
+  right: -8px;
+  width: 136px;
+  height: 136px;
 }
 
-.firstvakantie {
-  padding-right: 150px;
-}
-
-@media (max-width: 700px) {
-  h1 {
-    font-size: 2.5em;
+@media (max-width: 820px) {
+  .hero-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
-
-  h2 {
-    font-size: 2em;
+  .hero-visual {
+    max-width: 440px;
+    margin: 0 auto;
+    padding: 24px 12px 0;
   }
-
-  h3 {
-    font-size: 1.5em;
-  }
-
-  .button {
-    width: 100%;
-  }
-}
-
-@media (max-width: 1450px) {
-  #info-wrap {
-    height: 100%;
-  }
-
-  .firstvakantie {
-    padding-right: 0;
-  }
-
-  .vakantieInfo {
-    float: none;
+  .hero-sticker {
+    width: 112px;
+    height: 112px;
+    font-size: 17px;
+    right: -4px;
   }
 }
 </style>

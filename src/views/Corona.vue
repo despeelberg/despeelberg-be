@@ -1,6 +1,6 @@
 <template>
   <div class="corona">
-      <page>
+      <page kicker="Nieuws" icon="star">
           <template v-slot:header>Maatregelen i.v.m. het coronavirus</template>
 
           <block blockTitle="Hoe zal de speelpleinwerking eruitzien?" :class="'no-flex'">

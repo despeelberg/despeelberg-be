@@ -5,6 +5,7 @@ import InfoOuders from '../views/InfoOuders.vue'
 import InfoAnimatoren from '../views/InfoAnimatoren.vue'
 import Pit from '../views/Pit.vue'
 import Visie from '../views/Visie.vue'
+import Vacature from '../views/Vacature.vue'
 // import Corona from '../views/Corona.vue'
 import ErrorPage from '../views/ErrorPage.vue'
 
@@ -51,6 +52,14 @@ const routes = [
       title: 'Onze visie | Speelplein De Speelberg vzw'
     }
   },
+  {
+    path: '/vacature',
+    name: 'Vacature hoofdanimator',
+    component: Vacature,
+    meta: {
+      title: 'Vacature hoofdanimator | Speelplein De Speelberg vzw'
+    }
+  },
   // {
   //   path: '/coronavirus',
   //   name: 'Maatregelen coronavirus',
@@ -73,7 +82,13 @@ const router = new VueRouter({
   mode: 'history',
   base: process.env.BASE_URL,
   routes,
-  scrollBehavior () {
+  scrollBehavior (to) {
+    if (to.hash) {
+      // Wait for the home page to render before scrolling to a section.
+      return new Promise(resolve => {
+        setTimeout(() => resolve({ selector: to.hash, offset: { x: 0, y: 88 } }), 50)
+      })
+    }
     return { x: 0, y: 0 }
   }
 })

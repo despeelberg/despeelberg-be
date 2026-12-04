@@ -1,81 +1,104 @@
 <template>
-    <div class="card" v-bind:class="[type, {click: clickable}]">
-        <template v-if="clickable">
-            <template v-if="intern">
-                <router-link v-bind:to="href">
-                    <h2>{{title}}</h2>
-                    <p><slot></slot></p>
-                </router-link>
-            </template>
-            <template v-else>
-                <a :href="href" target="_blank">
-                    <h2>{{title}}</h2>
-                    <p><slot></slot></p>
-                </a>
-            </template>
-        </template>
-        <template v-else>
-            <h2>{{title}}</h2>
-            <p><slot></slot></p>
-        </template>
-    </div>
+  <router-link v-if="clickable && intern" :to="href" class="card click">
+    <img v-if="icon" :src="iconSrc" alt="" class="icon" />
+    <h3>{{ title }}</h3>
+    <p><slot></slot></p>
+    <span class="more" aria-hidden="true">Lees meer →</span>
+  </router-link>
+
+  <a
+    v-else-if="clickable"
+    :href="href"
+    class="card click"
+    :target="isWeb ? '_blank' : null"
+    :rel="isWeb ? 'noopener' : null"
+  >
+    <img v-if="icon" :src="iconSrc" alt="" class="icon" />
+    <h3>{{ title }}</h3>
+    <p><slot></slot></p>
+    <span v-if="cta" class="more" aria-hidden="true">{{ cta }} →</span>
+  </a>
+
+  <div v-else class="card">
+    <img v-if="icon" :src="iconSrc" alt="" class="icon" />
+    <h3>{{ title }}</h3>
+    <p><slot></slot></p>
+  </div>
 </template>
 
 <script>
 export default {
-    name: "card",
-    props: {
-        title: String,
-        content: String,
-        clickable: Boolean,
-        type: String,
-        href: String,
-        intern: {
-            type: Boolean,
-            default: true
-        }
-    }
-}
+  name: "card",
+  props: {
+    title: String,
+    clickable: Boolean,
+    href: String,
+    icon: String,
+    cta: String,
+    intern: {
+      type: Boolean,
+      default: true,
+    },
+  },
+  computed: {
+    iconSrc() {
+      return require("@/assets/brand/icons/" + this.icon + "-blue.svg");
+    },
+    isWeb() {
+      return /^https?:/.test(this.href || "");
+    },
+  },
+};
 </script>
 
 <style scoped>
-a {
-    text-decoration: none;
-}
 .card {
-    padding: 25px;
-    background: rgba(239,239,239,0.7);
-    margin: 10px 30px 20px 0;
-    transition: 0.1s linear;
-    width: 100%;
-    box-shadow: 5px 5px 2px lightgrey;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: 100%;
+  padding: 28px;
+  background: var(--cream);
+  color: var(--night-blue);
+  border-radius: var(--radius-photo);
+  border: 2px solid transparent;
+  transition: background-color 0.15s linear, transform 0.15s ease-out;
 }
+
 .card.click:hover {
-    transform: scale(1.01);
-    position: relative;
-    z-index: 9;
+  background: var(--speelberg-yellow);
+  transform: translateY(-3px);
 }
-.card.info.click:hover h2 {
-    color: #1a6ac1;
+.card.click:focus-visible {
+  border-color: var(--night-blue);
 }
-.card.warning.click:hover h2 {
-    color: #fc1303;
+
+.icon {
+  width: 44px;
+  height: 44px;
+  margin-bottom: 4px;
 }
-.card.alert.click:hover h2 {
-    color: rgba(255, 100, 3, 0.8);
+
+h3 {
+  font-weight: 800;
+  font-size: 22px;
+  line-height: 1.2;
 }
-h2 {
-    font-family: 'Roboto', Avenir, Arial, Helvetica, sans-serif;
-    color: #333333;
-    font-size: 1.5rem;
-    text-decoration: none;
-/*     border-bottom: 1px solid #888888;
- */}
+
 p {
-    font-family: 'Roboto', Avenir, Arial, Helvetica, sans-serif;
-    color: rgb(92, 92, 92);
-    font-size: 1rem;
-    text-decoration: none;
-/*     padding: 10px 0;
- */}
+  margin: 0;
+  font-size: 17px;
+  color: var(--night-blue);
+}
+
+.more {
+  margin-top: auto;
+  padding-top: var(--space-2);
+  font-weight: 800;
+  font-size: 15px;
+  color: var(--deep-blue);
+}
+.card.click:hover .more {
+  color: var(--night-blue);
+}
 </style>

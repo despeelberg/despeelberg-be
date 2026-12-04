@@ -18,31 +18,19 @@ export default {
 </script>
 
 <style scoped>
-.info {
-    color: #1a6ac1;
-}
-.alert {
-    color: #ff6403;
-}
-.warning {
-    color: #ef1303;
-}
+.info { color: var(--deep-blue); }
+.alert,
+.warning { color: var(--night-blue); background: var(--coral); padding: 0 4px; border-radius: 4px; }
 
 .block {
-    color: #000000;
-    padding: 10px;
     width: 100%;
-    font-family: 'Roboto', Arial, Helvetica, sans-serif;
+    padding: 12px 20px;
+    margin-bottom: 8px;
+    border-radius: var(--radius-sm);
+    color: var(--night-blue);
+    background: var(--cream);
 }
-
-.block.info {
-    background:#1a6ac1;
-    color: #ffffff;
-}
-.block.alert {
-    background:#ff6403;
-}
-.block.warning {
-    background:#ef1303;
-}
+.block.info { background: var(--speelberg-blue); color: var(--paper); }
+.block.alert,
+.block.warning { background: var(--coral); color: var(--night-blue); }
 </style>

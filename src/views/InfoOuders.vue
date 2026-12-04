@@ -1,6 +1,6 @@
 <template>
   <div class="About">
-    <page>
+    <page kicker="Voor ouders" icon="heart">
       <template v-slot:header>Info voor ouders</template>
       <block blockTitle="Waar ligt het speelplein?" :class="'no-flex'">
         <p>Onze speelpleinwerking kan je vinden op Tomberg 21A, 8791 Beveren-Leie. We delen de gebouwen en terreinen met <a href="https://www.chiro-leieland.be/" target="_blank" class="link">Chiro Leieland</a></p>

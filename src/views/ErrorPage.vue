@@ -1,6 +1,6 @@
 <template>
   <div class="error">
-      <page>
+      <page kicker="Oeps" icon="ball">
           <template v-slot:header>Pagina niet gevonden</template>
 
           <block blockTitle="Oeps!" :class="'no-flex'">

@@ -1,6 +1,6 @@
 <template>
   <div class="animatoren">
-      <page>
+      <page kicker="Voor animatoren" icon="whistle">
           <template v-slot:header>Info voor animatoren</template>
 
           <block blockTitle="Hoe word ik animator bij De Speelberg?" :class="'no-flex'">

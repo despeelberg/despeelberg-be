@@ -1,132 +1,94 @@
 <template>
   <div class="page">
-      <nav-bar :topOfPage="true"></nav-bar>
-      <section class="main">
-          <div class="container">
-              <div class="pageTitleWrap">
-                <router-link to="/" :class="'back'"><fa :icon="['fas', 'angle-left']"></fa></router-link>
-                <h1 class="pageTitle"><slot name="header"></slot></h1>
-              </div>
-              <!-- <emphasis :block="true" :type="'alert'">Er zijn dit jaar enkele maatregelen omtrent corona van kracht! Je vindt ze allemaal <router-link :class="'link'" to="/coronavirus">hier</router-link></emphasis> -->
-              <slot></slot>
-          </div>
-      <!--     <div class="questions">
-              <h2 class="q">Heb je nog vragen? Stel ze ons en we bezorgen jou een antwoord!</h2>
-              <a class="q-link" href="mailto:info@despeelberg.be">Stuur ons een e-mail!</a> <br>
-              <a class="q-link" href="https://www.messenger.com/t/despeelbergvzw" target="_blank">Stuur ons een bericht op Facebook!</a>
-          </div> -->
-      </section>
-      <Footer></Footer>
+    <nav-bar></nav-bar>
+
+    <header class="page-head on-blue">
+      <div class="wrap">
+        <router-link to="/" class="back">
+          <fa :icon="['fas', 'angle-left']"></fa> Terug naar home
+        </router-link>
+        <span v-if="kicker" class="kicker">
+          <img :src="iconSrc" alt="" />
+          {{ kicker }}
+        </span>
+        <h1 class="page-title display"><slot name="header"></slot></h1>
+        <span class="squiggle" aria-hidden="true"></span>
+      </div>
+    </header>
+
+    <main class="main">
+      <div class="wrap content">
+        <slot></slot>
+      </div>
+    </main>
+
+    <Footer></Footer>
   </div>
 </template>
 
 <script>
-import NavBar from '../components/NavBar'
-// import Block from '../components/Block'
-// import Card from '../components/Card'
-import Footer from '../components/Footer'
-// import Emphasis from '../components/Emphasis'
+import NavBar from "../components/NavBar";
+import Footer from "../components/Footer";
 
 export default {
-    name: 'Page',
-    components: {
-        NavBar,
-        Footer,
-        // Emphasis
-    }
-}
+  name: "Page",
+  components: { NavBar, Footer },
+  props: {
+    kicker: String,
+    icon: {
+      type: String,
+      default: "star",
+    },
+  },
+  computed: {
+    iconSrc() {
+      return require("@/assets/brand/icons/" + this.icon + "-yellow.svg");
+    },
+  },
+};
 </script>
 
-<style >
-.pageTitleWrap {
-    display: flex;
-    align-items: center;
-    padding: 25px 0;
-    
+<style scoped>
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
 
-.main{
-    flex: 1 0 auto;
+.page-head {
+  padding: var(--space-8) 0 var(--space-12);
+}
+.page-head .wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
 }
 
-a.back {
-/*  background: #1a6ac1;
- */ color: #1a6ac1;
-    padding: 10px;
-    font-size: 28px;
-    margin-right: 10px;
-    border-radius: 5px;
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: var(--space-4);
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--paper);
+}
+.back:hover {
+  color: var(--speelberg-yellow);
 }
 
-.pageTitle {
-    font-family: 'Roboto', Arial, Helvetica, sans-serif;
-    font-size: 30px;
-    
+.page-title {
+  color: var(--speelberg-yellow);
+  font-size: clamp(38px, 6vw, 64px);
+  max-width: 18ch;
 }
 
-.container {
-    width: 80%;
-    margin: auto;
+.main {
+  flex: 1 0 auto;
 }
-
-p {
-    font-family: 'Roboto', Arial, Helvetica, sans-serif;
-    font-size: 18px;
-    margin: 10px 0;
-    color: grey;
-
-}
-
-a {
-    text-decoration: none;
-    color: inherit;
-    
-}
-
-.page{
-    min-height: 100%;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-}
-
-
-.link {
-    color: #1a6ac1;
-}
-
-.covid-banner {
-    width: 80%;
-    display: block;
-}
-
-.questions {
-    background: rgba(239,239,239,0.7);
-    padding: 15px 0;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-direction: column;
-}
-
-.q {
-    font-family: 'Roboto', Arial, Helvetica, sans-serif;
-    margin: 10px 0;
-    
-}
-.page{
-    min-height: 100%;
-}
-
-
-
-.q-link {
-    display: block;
-    padding: 10px;
-    width: 50%;
-    background: #1a6ac1;
-    font-family: 'Roboto', Arial, Helvetica, sans-serif;
-    text-align: center;
-    color: #ffffff;
+.content {
+  padding-top: var(--space-12);
+  padding-bottom: var(--space-8);
 }
 </style>

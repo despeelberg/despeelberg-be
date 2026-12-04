@@ -1,6 +1,6 @@
 <template>
   <div class="visie">
-      <page>
+      <page kicker="Wie zijn wij?" icon="sun">
           <template v-slot:header>Onze visie</template>
 
           <block blockTitle="Missie" :class="'no-flex'">
@@ -12,7 +12,7 @@
           </block>
 
           <block blockTitle="Speelpleinploeg" :class="'no-flex'">
-              <p>Animatoren zijn vrijwilligers, en door hen bereiken we onze missie. Voor hun inzet krijgen ze een vrijwilligersvergoeding, maar vooral waardering. We zetten in op een goede sfeer door het organiseren van leidingsactiviteiten, een bedankingsweekend, en werken aan een jaarwerking. Gelijkwaardigheid, openheid en respect zijn waarden die we belangrijk vinden in onze groep. <br><br>We willen een welkome thuis zijn voor nieuwe animatoren. Van nieuwe animatoren verwachten we dat ze een hart voor kinderen hebben en onze missie willen helpen verwezenlijken. Een opleiding of ervaring is niet nodig, maar we zijn wel overtuigd van het nut van vorming om onze animatoren naar een hoger niveau te tillen. <br><br>Hoewel de werking enkel tijdens de vakanties open is, zijn we het hele jaar door actief: voorbereiden, plannen, actief zijn op lokale evenementen, en werken aan een sterke groep.</p>
+              <p>Animatoren zijn vrijwilligers, en door hen bereiken we onze missie. Voor hun inzet krijgen ze een vrijwilligersvergoeding, maar vooral waardering. We zetten in op een goede sfeer door het organiseren van leidingsactiviteiten, een bedankingsweekend, en werken aan een jaarwerking. Gelijkwaardigheid, openheid en respect zijn waarden die we belangrijk vinden in onze groep. <br><br>We willen een welkom thuis zijn voor nieuwe animatoren. Van nieuwe animatoren verwachten we dat ze een hart voor kinderen hebben en onze missie willen helpen verwezenlijken. Een opleiding of ervaring is niet nodig, maar we zijn wel overtuigd van het nut van vorming om onze animatoren naar een hoger niveau te tillen. <br><br>Hoewel de werking enkel tijdens de vakanties open is, zijn we het hele jaar door actief: voorbereiden, plannen, actief zijn op lokale evenementen, en werken aan een sterke groep.</p>
           </block>
 
           <block blockTitle="Organisatorische onderbouw" :class="'no-flex'">
