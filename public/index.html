@@ -8,6 +8,7 @@
     <meta name="description" content="Speelplein De Speelberg in Beveren-Leie (Waregem): kinderen van 3 tot 15 jaar spelen er tijdens de zomervakantie naar hartenlust. Info over inschrijvingen, prijzen en animator worden.">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://despeelberg.be/">
+    <link rel="ard" href="/.well-known/ard.json">
 
     <!-- Social sharing (Facebook, WhatsApp, LinkedIn, ...) -->
     <meta property="og:type" content="website">
@@ -40,33 +41,112 @@
     <link type="image/svg+xml" rel="icon" href="/favicon.svg">
     <meta name="theme-color" content="#1A6AC1">
 
-    <!-- Structured data, so search engines know who we are and where we are -->
+    <!-- Structured data, so search engines know who we are, where we are and when we are open.
+         Update the two summer periods every year, together with the Kalender on the homepage. -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "ChildCare",
-      "@id": "https://despeelberg.be/#organization",
-      "name": "Speelplein De Speelberg vzw",
-      "alternateName": "De Speelberg",
-      "url": "https://despeelberg.be/",
-      "logo": "https://despeelberg.be/icons/icon-512.png",
-      "image": "https://despeelberg.be/og-image.jpg",
-      "description": "Speelpleinwerking met open speelaanbod voor kinderen van 3 tot 15 jaar in Beveren-Leie (Waregem).",
-      "telephone": "+32478353110",
-      "email": "info@despeelberg.be",
-      "priceRange": "€",
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "Tomberg 21A",
-        "postalCode": "8791",
-        "addressLocality": "Beveren-Leie",
-        "addressRegion": "West-Vlaanderen",
-        "addressCountry": "BE"
-      },
-      "areaServed": ["Beveren-Leie", "Waregem", "Desselgem", "Sint-Eloois-Vijve", "Harelbeke"],
-      "sameAs": [
-        "https://www.facebook.com/despeelbergvzw",
-        "https://www.instagram.com/speelpleindespeelberg/"
+      "@graph": [
+        {
+          "@type": "ChildCare",
+          "@id": "https://despeelberg.be/#organization",
+          "name": "Speelplein De Speelberg vzw",
+          "alternateName": "De Speelberg",
+          "url": "https://despeelberg.be/",
+          "logo": "https://despeelberg.be/icons/icon-512.png",
+          "image": "https://despeelberg.be/og-image.jpg",
+          "description": "Speelpleinwerking met open speelaanbod voor kinderen van 3 tot 15 jaar in Beveren-Leie (Waregem).",
+          "telephone": "+32478353110",
+          "email": "info@despeelberg.be",
+          "priceRange": "€",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Tomberg 21A",
+            "postalCode": "8791",
+            "addressLocality": "Beveren-Leie",
+            "addressRegion": "West-Vlaanderen",
+            "addressCountry": "BE"
+          },
+          "areaServed": [
+            "Beveren-Leie",
+            "Waregem",
+            "Desselgem",
+            "Sint-Eloois-Vijve",
+            "Harelbeke"
+          ],
+          "sameAs": [
+            "https://www.facebook.com/despeelbergvzw",
+            "https://www.instagram.com/speelpleindespeelberg/"
+          ]
+        },
+        {
+          "@type": "Event",
+          "name": "Speelplein De Speelberg: zomervakantie juli 2027",
+          "description": "Speelpleinwerking met open speelaanbod voor kinderen van 3 tot 15 jaar. Kom een voormiddag, namiddag of de hele dag spelen.",
+          "startDate": "2027-07-01T07:45+02:00",
+          "endDate": "2027-07-16T17:30+02:00",
+          "eventStatus": "https://schema.org/EventScheduled",
+          "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+          "location": {
+            "@type": "Place",
+            "name": "Speelplein De Speelberg",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "Tomberg 21A",
+              "postalCode": "8791",
+              "addressLocality": "Beveren-Leie",
+              "addressRegion": "West-Vlaanderen",
+              "addressCountry": "BE"
+            }
+          },
+          "image": "https://despeelberg.be/og-image.jpg",
+          "organizer": {
+            "@id": "https://despeelberg.be/#organization"
+          },
+          "typicalAgeRange": "3-15",
+          "offers": {
+            "@type": "Offer",
+            "price": "5",
+            "priceCurrency": "EUR",
+            "url": "https://speelpleinwerking.waregem.be",
+            "availability": "https://schema.org/InStock",
+            "validFrom": "2027-01-01"
+          }
+        },
+        {
+          "@type": "Event",
+          "name": "Speelplein De Speelberg: zomervakantie augustus 2027",
+          "description": "Speelpleinwerking met open speelaanbod voor kinderen van 3 tot 15 jaar. Kom een voormiddag, namiddag of de hele dag spelen.",
+          "startDate": "2027-08-16T07:45+02:00",
+          "endDate": "2027-08-31T17:30+02:00",
+          "eventStatus": "https://schema.org/EventScheduled",
+          "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+          "location": {
+            "@type": "Place",
+            "name": "Speelplein De Speelberg",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "Tomberg 21A",
+              "postalCode": "8791",
+              "addressLocality": "Beveren-Leie",
+              "addressRegion": "West-Vlaanderen",
+              "addressCountry": "BE"
+            }
+          },
+          "image": "https://despeelberg.be/og-image.jpg",
+          "organizer": {
+            "@id": "https://despeelberg.be/#organization"
+          },
+          "typicalAgeRange": "3-15",
+          "offers": {
+            "@type": "Offer",
+            "price": "5",
+            "priceCurrency": "EUR",
+            "url": "https://speelpleinwerking.waregem.be",
+            "availability": "https://schema.org/InStock",
+            "validFrom": "2027-01-01"
+          }
+        }
       ]
     }
     </script>

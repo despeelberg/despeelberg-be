@@ -1,4 +1,6 @@
 module.exports = {
+  // Source maps are only useful for debugging; don't publish them.
+  productionSourceMap: false,
   pwa: {
     name: 'Speelplein De Speelberg',
     themeColor: '#1A6AC1',

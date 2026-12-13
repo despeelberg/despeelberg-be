@@ -3,13 +3,21 @@
     <page kicker="Voor ouders" icon="heart">
       <template v-slot:header>Info voor ouders</template>
       <block blockTitle="Waar ligt het speelplein?" :class="'no-flex'">
-        <p>Onze speelpleinwerking kan je vinden op Tomberg 21A, 8791 Beveren-Leie. We delen de gebouwen en terreinen met <a href="https://www.chiro-leieland.be/" target="_blank" class="link">Chiro Leieland</a></p>
-        <div style="width: 100%"><iframe width="100%" height="400" src="https://maps.google.com/maps?width=100%&height=400&hl=nl&q=Tomberg%2021a%2C%208791%20Beveren-Leie+(Speelplein%20De%20Speelberg)&ie=UTF8&t=&z=18&iwloc=B&output=embed" frameborder="0" scrolling="no" marginheight="0" marginwidth="0"></iframe></div>
+        <p>Speelplein De Speelberg vind je op Tomberg 21A, 8791 Beveren-Leie (Waregem). We delen de gebouwen en terreinen met <a href="https://www.chiro-leieland.be/" target="_blank" rel="noopener" class="link">Chiro Leieland</a>.</p>
+        <div style="width: 100%"><iframe title="Kaart: Speelplein De Speelberg, Tomberg 21A, Beveren-Leie" loading="lazy" width="100%" height="400" src="https://maps.google.com/maps?width=100%&height=400&hl=nl&q=Tomberg%2021a%2C%208791%20Beveren-Leie+(Speelplein%20De%20Speelberg)&ie=UTF8&t=&z=18&iwloc=B&output=embed" frameborder="0" scrolling="no" marginheight="0" marginwidth="0"></iframe></div>
       </block>
 
       <block blockTitle="Voor wie is het speelplein?">
         <p>
-        Alle kinderen tussen 3 en 15 jaar zijn welkom op De Speelberg.
+        Alle kinderen tussen 3 en 15 jaar zijn welkom op De Speelberg, uit Beveren-Leie, Waregem en omstreken.
+        </p>
+      </block>
+
+      <block blockTitle="Hoe schrijf ik mijn kind in?" :class="'no-flex'">
+        <p>
+          Inschrijven doe je via het
+          <a href="https://speelpleinwerking.waregem.be" target="_blank" rel="noopener" class="link">inschrijfplatform van Stad Waregem</a>.
+          Je maakt eerst een profiel aan, zodat we de nodige gegevens hebben. Inschrijven kan ook gewoon aan de poort.
         </p>
       </block>
 
@@ -35,9 +43,6 @@
         </p>
       </block>
 
-      <!-- <block blockTitle="Moet ik mijn kind op voorhand inschrijven?" :class="'no-flex'">
-        <p>Ja, dit jaar worden kinderen uitzonderlijk op voorhand ingeschreven. Dit kan vanaf <time datetime="2020-06-21">21 juni</time>.</p>
-      </block> -->
     </page>
   </div>
 </template>

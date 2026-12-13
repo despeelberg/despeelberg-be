@@ -4,7 +4,7 @@
           <template v-slot:header>Info voor animatoren</template>
 
           <block blockTitle="Hoe word ik animator bij De Speelberg?" :class="'no-flex'">
-              <p>Animator worden bij ons is heel eenvoudig! Stuur ons een berichtje en versterk ons team!</p>
+              <p>Animator worden op Speelplein De Speelberg is heel eenvoudig! Stuur ons een berichtje via <a href="mailto:info@despeelberg.be" class="link">info@despeelberg.be</a> of via <a href="https://www.facebook.com/despeelbergvzw" target="_blank" rel="noopener" class="link">Facebook</a> en versterk ons team!</p>
           </block>
 
           <block blockTitle="Moet ik een attest hebben om animator te worden?">

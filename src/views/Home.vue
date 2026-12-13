@@ -39,7 +39,7 @@
         </div>
       </section>
 
-      <!-- Kalender -->
+      <!-- Kalender: when the dates change, also update the two events in public/index.html. -->
       <section id="kalender" class="section on-blue">
         <div class="wrap kalender">
           <div>
@@ -123,19 +123,19 @@
             <figure class="polaroid photo-a">
               <img
                 src="@/assets/photo-sjoelen-900.webp"
+                alt="Kinderen sjoelen op Speelplein De Speelberg"
                 srcset="@/assets/photo-sjoelen-480.webp 480w, @/assets/photo-sjoelen-900.webp 900w"
                 sizes="(max-width: 900px) 60vw, 360px"
                 loading="lazy"
-                alt=""
               />
             </figure>
             <figure class="polaroid photo-b">
               <img
                 src="@/assets/photo-speelplein-900.webp"
+                alt="Spelen op het terrein van Speelplein De Speelberg in Beveren-Leie"
                 srcset="@/assets/photo-speelplein-480.webp 480w, @/assets/photo-speelplein-900.webp 900w"
                 sizes="(max-width: 900px) 60vw, 360px"
                 loading="lazy"
-                alt=""
               />
             </figure>
           </div>

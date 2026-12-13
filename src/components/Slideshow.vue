@@ -2,18 +2,20 @@
   <section id="hero" class="on-blue">
     <div class="wrap hero-grid">
       <div class="hero-text">
-        <span class="kicker">
-          <img src="@/assets/brand/icons/sun-yellow.svg" alt="" />
-          Zomer 2027
-        </span>
-
-        <h1 class="display hero-title">
-          Zomervakantie <span class="scribble-under">2027</span>
+        <!-- The kicker is part of the h1 so the page's main heading carries our name. -->
+        <h1 class="hero-heading">
+          <span class="kicker">
+            <img src="@/assets/brand/icons/sun-yellow.svg" alt="" />
+            Speelplein De Speelberg
+          </span>
+          <span class="display hero-title">
+            Zomervakantie <span class="scribble-under">2027</span>
+          </span>
         </h1>
 
         <p class="lead">
-          Kinderen van 3 tot 15 jaar spelen bij ons tot ze alles rond zich vergeten.
-          Op Tomberg 21A in Beveren-Leie.
+          Op ons speelplein spelen kinderen van 3 tot 15 jaar tot ze alles rond zich vergeten.
+          Op Tomberg 21A in Beveren-Leie (Waregem).
         </p>
 
         <div class="dates">
@@ -72,7 +74,15 @@ export default {
   gap: 20px;
 }
 
+.hero-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+}
+
 .hero-title {
+  display: block;
   color: var(--speelberg-yellow);
   font-size: clamp(32px, 8.6vw, 64px);
   line-height: 1;

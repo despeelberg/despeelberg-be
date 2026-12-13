@@ -1,0 +1,30 @@
+{
+  "entries": [
+    {
+      "@context": "https://agenticresourcediscovery.org/context/v1",
+      "identifier": "urn:air:despeelberg.be:docs:llms-txt",
+      "displayName": "Speelplein De Speelberg vzw – site guide (llms.txt)",
+      "type": "text/markdown",
+      "url": "https://despeelberg.be/llms.txt",
+      "description": "Overview of Speelplein De Speelberg, a summer playground for children aged 3 to 15 in Beveren-Leie (Waregem, Belgium), with links to every page.",
+      "tags": ["speelplein", "playground", "children", "Waregem", "Beveren-Leie"],
+      "representativeQueries": [
+        "Where is Speelplein De Speelberg and who can attend?",
+        "How do I register my child for De Speelberg?",
+        "How can I become an animator at De Speelberg?"
+      ]
+    },
+    {
+      "@context": "https://agenticresourcediscovery.org/context/v1",
+      "identifier": "urn:air:despeelberg.be:docs:sitemap",
+      "displayName": "Speelplein De Speelberg vzw – sitemap",
+      "type": "application/xml",
+      "url": "https://despeelberg.be/sitemap.xml",
+      "description": "List of all public pages on despeelberg.be.",
+      "representativeQueries": [
+        "Which pages does despeelberg.be have?",
+        "Where is the information for parents on despeelberg.be?"
+      ]
+    }
+  ]
+}
