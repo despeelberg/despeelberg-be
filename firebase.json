@@ -19,7 +19,7 @@
         ]
       },
       {
-        "source": "/@(js|css|img|fonts)/**",
+        "source": "/@(js|css|img|fonts|hero)/**",
         "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
       },
       {

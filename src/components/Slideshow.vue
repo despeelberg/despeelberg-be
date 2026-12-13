@@ -33,11 +33,13 @@
 
       <div class="hero-visual">
         <figure class="polaroid">
-          <!-- Served from public/hero so index.html can preload it before the app loads. -->
+          <!-- Served from public/hero so index.html can preload it before the app loads.
+               Files there are cached for a year: give a changed photo a new name (v3, ...)
+               and update it here and in public/index.html. -->
           <img
-            src="/hero/kring-860.webp"
-            srcset="/hero/kring-480.webp 480w, /hero/kring-860.webp 860w"
-            sizes="(max-width: 560px) 90vw, 440px"
+            src="/hero/kring-v2-860.webp"
+            srcset="/hero/kring-v2-480.webp 480w, /hero/kring-v2-640.webp 640w, /hero/kring-v2-860.webp 860w"
+            sizes="(max-width: 560px) 80vw, 440px"
             fetchpriority="high"
             alt="Een grote groep kinderen zit in een kring op het gras"
           />
