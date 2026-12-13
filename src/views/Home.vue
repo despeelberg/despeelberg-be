@@ -54,21 +54,23 @@
             </div>
           </div>
 
-          <dl class="day">
-            <div>
-              <dt>7:45 – 9:00</dt>
-              <dd>De poort staat open</dd>
-            </div>
-            <div>
-              <dt>13:00 – 13:45</dt>
-              <dd>Poort open voor de namiddag</dd>
-            </div>
-            <div>
-              <dt>17:30</dt>
-              <dd>Iedereen wordt opgehaald aan de poort</dd>
-            </div>
+          <div class="day">
+            <dl>
+              <div>
+                <dt>7:45 – 9:00</dt>
+                <dd>De poort staat open</dd>
+              </div>
+              <div>
+                <dt>13:00 – 13:45</dt>
+                <dd>Poort open voor de namiddag</dd>
+              </div>
+              <div>
+                <dt>17:30</dt>
+                <dd>Iedereen wordt opgehaald aan de poort</dd>
+              </div>
+            </dl>
             <router-link to="/ouders" class="text-link">Bekijk de hele dag en de prijzen</router-link>
-          </dl>
+          </div>
         </div>
       </section>
 
@@ -119,10 +121,22 @@
         <div class="wrap fotos">
           <div class="photos" aria-hidden="true">
             <figure class="polaroid photo-a">
-              <img src="@/assets/photo-sjoelen.jpg" alt="" />
+              <img
+                src="@/assets/photo-sjoelen-900.webp"
+                srcset="@/assets/photo-sjoelen-480.webp 480w, @/assets/photo-sjoelen-900.webp 900w"
+                sizes="(max-width: 900px) 60vw, 360px"
+                loading="lazy"
+                alt=""
+              />
             </figure>
             <figure class="polaroid photo-b">
-              <img src="@/assets/photo-speelplein.jpg" alt="" />
+              <img
+                src="@/assets/photo-speelplein-900.webp"
+                srcset="@/assets/photo-speelplein-480.webp 480w, @/assets/photo-speelplein-900.webp 900w"
+                sizes="(max-width: 900px) 60vw, 360px"
+                loading="lazy"
+                alt=""
+              />
             </figure>
           </div>
           <div class="fotos-text">
@@ -253,7 +267,12 @@ export default {
   padding-left: var(--space-8);
   border-left: 2px solid var(--paper);
 }
-.day div {
+.day dl {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.day dl div {
   display: flex;
   gap: 16px;
   align-items: baseline;
@@ -401,7 +420,7 @@ export default {
   .grid-4 {
     grid-template-columns: 1fr;
   }
-  .day div {
+  .day dl div {
     flex-direction: column;
     gap: 2px;
   }

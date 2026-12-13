@@ -3,7 +3,7 @@
     <div class="wrap">
       <div class="cols">
         <div class="col brand-col">
-          <img src="@/assets/brand/logo-horizontal-yellow.svg" alt="Speelplein De Speelberg" class="logo" />
+          <img src="@/assets/brand/logo-horizontal-yellow.svg" alt="Speelplein De Speelberg" class="logo" width="200" height="67" loading="lazy" />
           <p class="tagline">Spelen tot je alles rond je vergeet.</p>
         </div>
 

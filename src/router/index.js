@@ -17,7 +17,8 @@ const routes = [
     name: 'Home',
     component: Home,
     meta: {
-      title: 'Speelplein De Speelberg vzw'
+      title: 'Speelplein De Speelberg vzw | Speelplein in Beveren-Leie (Waregem)',
+      description: 'Speelplein De Speelberg in Beveren-Leie (Waregem): kinderen van 3 tot 15 jaar spelen er tijdens de zomervakantie naar hartenlust. Info over inschrijvingen, prijzen en animator worden.'
     }
   },
   {
@@ -25,7 +26,8 @@ const routes = [
     name: 'Info voor ouders',
     component: InfoOuders,
     meta: {
-      title: 'Info voor ouders | Speelplein De Speelberg vzw'
+      title: 'Info voor ouders | Speelplein De Speelberg vzw',
+      description: 'Alles wat ouders moeten weten over Speelplein De Speelberg in Beveren-Leie: ligging, voor wie, hoe een dag eruitziet en wat het kost.'
     }
   },
   {
@@ -33,7 +35,8 @@ const routes = [
     name: 'Info voor animatoren',
     component: InfoAnimatoren,
     meta: {
-      title: 'Info voor animatoren | Speelplein De Speelberg vzw'
+      title: 'Animator worden | Speelplein De Speelberg vzw',
+      description: 'Word animator op Speelplein De Speelberg in Beveren-Leie! Vanaf 16 jaar ben je welkom, met of zonder attest. Ontdek hoe je ons team versterkt.'
     }
   },
   {
@@ -41,7 +44,8 @@ const routes = [
     name: 'De PIT',
     component: Pit,
     meta: {
-      title: 'De PIT | Speelplein De Speelberg vzw'
+      title: 'De PIT | Speelplein De Speelberg vzw',
+      description: 'De PIT is de stuurgroep van Speelplein De Speelberg: gedreven animatoren die het hele jaar door alles regelen om het speelplein mogelijk te maken.'
     }
   },
   {
@@ -49,7 +53,8 @@ const routes = [
     name: 'Onze visie',
     component: Visie,
     meta: {
-      title: 'Onze visie | Speelplein De Speelberg vzw'
+      title: 'Onze visie | Speelplein De Speelberg vzw',
+      description: 'De visie van Speelplein De Speelberg: intens spelen, laagdrempelig, vrij en avontuurlijk. Een speelplein voor en door jongeren in Beveren-Leie.'
     }
   },
   {
@@ -57,7 +62,8 @@ const routes = [
     name: 'Vacature hoofdanimator',
     component: Vacature,
     meta: {
-      title: 'Vacature hoofdanimator | Speelplein De Speelberg vzw'
+      title: 'Vacature hoofdanimator | Speelplein De Speelberg vzw',
+      description: 'Vacature: hoofdanimator voor de zomerwerking van Speelplein De Speelberg in Beveren-Leie. Betaalde job (€14,50 per uur) in een enthousiast team.'
     }
   },
   // {
@@ -72,7 +78,8 @@ const routes = [
     path: '*',
     component: ErrorPage,
     meta: {
-      title: 'Pagina niet gevonden'
+      title: 'Pagina niet gevonden | Speelplein De Speelberg vzw',
+      noindex: true
     }
 
   }
@@ -93,8 +100,32 @@ const router = new VueRouter({
   }
 })
 
+const SITE_URL = 'https://despeelberg.be'
+const DEFAULT_DESCRIPTION = routes[0].meta.description
+
+// Set a <meta> or <link> tag in the head, creating it if it does not exist yet.
+function setHeadTag (tag, keyAttr, key, valueAttr, value) {
+  let el = document.head.querySelector(`${tag}[${keyAttr}="${key}"]`)
+  if (!el) {
+    el = document.createElement(tag)
+    el.setAttribute(keyAttr, key)
+    document.head.appendChild(el)
+  }
+  el.setAttribute(valueAttr, value)
+}
+
 router.beforeEach((to, from, next) => {
-  document.title = to.meta.title
+  const title = to.meta.title
+  const description = to.meta.description || DEFAULT_DESCRIPTION
+  const url = SITE_URL + (to.path === '/' ? '/' : to.path.replace(/\/$/, ''))
+
+  document.title = title
+  setHeadTag('meta', 'name', 'description', 'content', description)
+  setHeadTag('meta', 'name', 'robots', 'content', to.meta.noindex ? 'noindex, follow' : 'index, follow')
+  setHeadTag('link', 'rel', 'canonical', 'href', url)
+  setHeadTag('meta', 'property', 'og:title', 'content', title)
+  setHeadTag('meta', 'property', 'og:description', 'content', description)
+  setHeadTag('meta', 'property', 'og:url', 'content', url)
   next()
 })
 

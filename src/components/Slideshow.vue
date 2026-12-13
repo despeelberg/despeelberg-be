@@ -31,7 +31,15 @@
 
       <div class="hero-visual">
         <figure class="polaroid">
-          <img src="@/assets/photo-kring.jpg" alt="Een grote groep kinderen zit in een kring op het gras" />        </figure>
+          <!-- Served from public/hero so index.html can preload it before the app loads. -->
+          <img
+            src="/hero/kring-860.webp"
+            srcset="/hero/kring-480.webp 480w, /hero/kring-860.webp 860w"
+            sizes="(max-width: 560px) 90vw, 440px"
+            fetchpriority="high"
+            alt="Een grote groep kinderen zit in een kring op het gras"
+          />
+        </figure>
         <div class="sticker hero-sticker">Hele dag €5</div>
       </div>
     </div>

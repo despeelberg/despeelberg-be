@@ -3,16 +3,78 @@
   <head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="description" content="Speelplein De Speelberg vzw is het Beverse speelplein waar kinderen naar hartenlust kunnen spelen!">
-    <meta name="keywords" content="speelplein, opvang, beveren-leie, waregem, desselgem, sint-eloois-vijve, harelbeke, animatie">
     <meta name="viewport" content="width=device-width,initial-scale=1.0">
-    <link rel="icon" type="image/svg+xml" href="./favicon.svg">
-    <link rel="alternate icon" type="image/png" href="./logo_circle.png">
+    <title>Speelplein De Speelberg vzw | Speelplein in Beveren-Leie (Waregem)</title>
+    <meta name="description" content="Speelplein De Speelberg in Beveren-Leie (Waregem): kinderen van 3 tot 15 jaar spelen er tijdens de zomervakantie naar hartenlust. Info over inschrijvingen, prijzen en animator worden.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://despeelberg.be/">
+
+    <!-- Social sharing (Facebook, WhatsApp, LinkedIn, ...) -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Speelplein De Speelberg vzw">
+    <meta property="og:locale" content="nl_BE">
+    <meta property="og:url" content="https://despeelberg.be/">
+    <meta property="og:title" content="Speelplein De Speelberg vzw">
+    <meta property="og:description" content="Speelplein De Speelberg in Beveren-Leie (Waregem): kinderen van 3 tot 15 jaar spelen er tijdens de zomervakantie naar hartenlust.">
+    <meta property="og:image" content="https://despeelberg.be/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="800">
+    <meta property="og:image:alt" content="Spelende kinderen op Speelplein De Speelberg">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <!-- Start downloading the homepage photo right away instead of after the app has loaded. -->
+    <script>
+      if (location.pathname === '/') {
+        var l = document.createElement('link');
+        l.rel = 'preload';
+        l.as = 'image';
+        l.href = '/hero/kring-860.webp';
+        l.setAttribute('imagesrcset', '/hero/kring-480.webp 480w, /hero/kring-860.webp 860w');
+        l.setAttribute('imagesizes', '(max-width: 560px) 90vw, 440px');
+        l.setAttribute('fetchpriority', 'high');
+        document.head.appendChild(l);
+      }
+    </script>
+
+    <!-- "type" comes before "rel" on purpose: the PWA plugin hides an icon link that starts with rel behind an IE-only comment. -->
+    <link type="image/svg+xml" rel="icon" href="/favicon.svg">
     <meta name="theme-color" content="#1A6AC1">
-    <title><%= htmlWebpackPlugin.options.title %></title>
+
+    <!-- Structured data, so search engines know who we are and where we are -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ChildCare",
+      "@id": "https://despeelberg.be/#organization",
+      "name": "Speelplein De Speelberg vzw",
+      "alternateName": "De Speelberg",
+      "url": "https://despeelberg.be/",
+      "logo": "https://despeelberg.be/icons/icon-512.png",
+      "image": "https://despeelberg.be/og-image.jpg",
+      "description": "Speelpleinwerking met open speelaanbod voor kinderen van 3 tot 15 jaar in Beveren-Leie (Waregem).",
+      "telephone": "+32478353110",
+      "email": "info@despeelberg.be",
+      "priceRange": "€",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Tomberg 21A",
+        "postalCode": "8791",
+        "addressLocality": "Beveren-Leie",
+        "addressRegion": "West-Vlaanderen",
+        "addressCountry": "BE"
+      },
+      "areaServed": ["Beveren-Leie", "Waregem", "Desselgem", "Sint-Eloois-Vijve", "Harelbeke"],
+      "sameAs": [
+        "https://www.facebook.com/despeelbergvzw",
+        "https://www.instagram.com/speelpleindespeelberg/"
+      ]
+    }
+    </script>
   </head>
   <body>
     <noscript>
+      <h1>Speelplein De Speelberg vzw</h1>
+      <p>Speelplein in Beveren-Leie (Waregem) voor kinderen van 3 tot 15 jaar. Tomberg 21A, 8791 Beveren-Leie. Contact: info@despeelberg.be, +32 478 35 31 10.</p>
       <strong>Om deze website te gebruiken, moet u javascript inschakelen.</strong>
     </noscript>
     <div id="app"></div>
